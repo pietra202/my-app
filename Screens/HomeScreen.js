@@ -8,19 +8,28 @@ export default function HomeScreen() {
   const { toggleTheme, isDark, theme } = useTheme(); // Adicionado `theme`
   return (
     <View style={[styles.container, { backgroundColor: theme.background }]}>
-      <Text style={[styles.text, styles.mb1]}>Pagina Inicial</Text>
+      <Text style={[styles.text, { color: theme.Text }, styles.mb1]}>
+        Pagina Inicial
+      </Text>
       <TouchableOpacity
         onPress={toggleTheme}
-        style={[ {backgroundColor "#ff69b4"} styles.bgPrimary, styles.px2, styles.py1, styles.roundedCircle]}
+        style={[
+          { backgroundColor: "rgba(120, 120, 120, 0.5)" }, // Preto-transparente
+          styles.px2,
+          styles.py1,
+          styles.roundedCircle,
+        ]}
       >
-        <Text style={[styles.textLight]}>Troca Tema</Text>
+        <Text style={{ color: theme.Text }}>Troca Tema</Text>
         {isDark ? (
           <Ionicons name="sunny" size={20} color="white" />
         ) : (
-          <Ionicons name="moon" size={20} color="white" />
+          <Ionicons name="moon" size={20} color="black" />
         )}
       </TouchableOpacity>
-      <Text style={[styles.mt2, styles.text]}>Meu estilo próprio</Text>
+      <Text style={[styles.mt2, { color: theme.Text }]}>
+        Meu estilo próprio
+      </Text>
       <StatusBar barStyle={isDark ? "light-content" : "dark-content"} />
     </View>
   );
